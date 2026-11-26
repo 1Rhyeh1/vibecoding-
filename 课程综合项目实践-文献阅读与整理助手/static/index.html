@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文献阅读与整理助手</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orb orb-a"></div>
+<div class="orb orb-b"></div>
+<div class="orb orb-c"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/>
+        <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/>
+        <path d="M8 7h8M8 10.5h6"/>
+      </svg>
+    </div>
+    <div>
+      <h1>文献阅读与整理助手</h1>
+      <p>Literature Reading &amp; Organization Assistant</p>
+    </div>
+  </div>
+  <div class="top-meta">
+    <span class="pill" id="healthPill"><i class="dot"></i><span id="healthText">正在加载语料…</span></span>
+    <span class="pill ghost" id="llmPill">离线抽取式</span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <h2>论文库 <span class="count" id="paperCount">0</span></h2>
+      <button class="link-btn" id="toggleAll">全选</button>
+    </div>
+    <div class="paper-list" id="paperList"></div>
+    <div class="sidebar-foot">
+      <p><strong>5 篇</strong> · 检索增强生成 / 科学文献问答</p>
+      <p>所有回答只摘录原文，标注论文与页码。</p>
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="chat">问答</button>
+      <button class="tab" data-tab="skim">速读卡</button>
+      <button class="tab" data-tab="compare">对比表</button>
+      <button class="tab" data-tab="metadata">元数据</button>
+      <button class="tab" data-tab="trace">Trace</button>
+    </nav>
+
+    <div class="panel active" id="panel-chat">
+      <div class="chat-scroll" id="chatScroll">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+          </div>
+          <h2>从 5 篇论文里找答案</h2>
+          <p>问概念、查数据、要出处。回答只由检索到的原文句子组成，每条引用都能回溯到论文页码。</p>
+          <div class="welcome-grid">
+            <div class="welcome-card"><b>概念问答</b><span>带页码与原文摘录</span></div>
+            <div class="welcome-card"><b>速读卡</b><span>研究问题 / 方法 / 数据 / 结论 / 局限</span></div>
+            <div class="welcome-card"><b>对比表</b><span>2–5 篇横向对比</span></div>
+            <div class="welcome-card"><b>元数据</b><span>作者、年份、发表信息</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="examples" id="examples">
+          <button class="example" data-q="What is the main contribution of Self-RAG?">Self-RAG 的主要贡献？</button>
+          <button class="example" data-q="Which datasets are used in DPR?">DPR 用了哪些数据集？</button>
+          <button class="example" data-q="What limitations does PaperQA mention?">PaperQA 的局限？</button>
+          <button class="example" data-q="对比 PaperQA 和 DPR 的方法">对比 PaperQA 和 DPR</button>
+        </div>
+        <div class="input-row">
+          <textarea id="questionInput" rows="1" placeholder="输入问题，中英文均可，例如：What is the main contribution of Self-RAG?"></textarea>
+          <button class="btn primary" id="sendBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+            发送
+          </button>
+        </div>
+        <div class="hint">只在所选论文中检索；不生成正文、不改写原文；无可靠依据时会明确拒答。</div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-skim">
+      <div class="panel-head">
+        <div>
+          <h2>速读卡</h2>
+          <p class="sub">从单篇论文抽取六要素，每项附原文与页码。</p>
+        </div>
+        <div class="control-row">
+          <select id="skimSelect"></select>
+          <button class="btn primary" id="skimBtn">生成速读卡</button>
+        </div>
+      </div>
+      <div class="result-area" id="skimResult">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/><path d="M8 7h8M8 10.5h6"/></svg>
+          <p>选择一篇论文，生成结构化速读卡</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-compare">
+      <div class="panel-head">
+        <div>
+          <h2>对比表</h2>
+          <p class="sub">勾选 2–5 篇，生成方法、数据、指标、结论的横向对比。</p>
+        </div>
+        <button class="btn primary" id="compareBtn">生成对比表</button>
+      </div>
+      <div class="compare-picker" id="comparePicker"></div>
+      <div class="result-area" id="compareResult">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>
+          <p>至少勾选 2 篇论文后生成对比表</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-metadata">
+      <div class="panel-head">
+        <div>
+          <h2>文献元数据</h2>
+          <p class="sub">查询标题、作者、年份、发表信息与 arXiv 链接。</p>
+        </div>
+        <div class="control-row">
+          <select id="metaSelect"></select>
+          <button class="btn primary" id="metaBtn">查询</button>
+        </div>
+      </div>
+      <div class="result-area" id="metaResult">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <p>选择论文查看元数据</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-trace">
+      <div class="panel-head">
+        <div>
+          <h2>Agent Trace</h2>
+          <p class="sub">每次请求的意图、能力选择、检索命中与终止原因。</p>
+        </div>
+        <button class="link-btn" id="refreshTraces">刷新</button>
+      </div>
+      <div class="trace-layout">
+        <div class="trace-list" id="traceList"></div>
+        <div class="trace-detail" id="traceDetail">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+            <p>选择左侧一条 trace 查看调用链</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

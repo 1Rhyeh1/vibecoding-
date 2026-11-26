@@ -1,0 +1,186 @@
+{
+  "trace_id": "20261126-190820-compare-003",
+  "created_at": "2026-11-26T19:08:20",
+  "question": "对比 PaperQA 和 DPR 的方法",
+  "intent": "compare",
+  "routing_reason": "出现对比类词汇",
+  "skill_triggered": "literature-compare",
+  "steps": [
+    {
+      "name": "classify_intent",
+      "status": "ok",
+      "detail": "compare：出现对比类词汇",
+      "duration_ms": null
+    },
+    {
+      "name": "select_capability",
+      "status": "ok",
+      "detail": "intent=compare",
+      "duration_ms": null
+    },
+    {
+      "name": "run_skill",
+      "status": "ok",
+      "detail": "literature-compare · 2 篇",
+      "duration_ms": null
+    },
+    {
+      "name": "check_termination",
+      "status": "ok",
+      "detail": "answer_found",
+      "duration_ms": null
+    }
+  ],
+  "retrieved": [
+    {
+      "chunk_id": null,
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 4,
+      "section": "方法",
+      "text": "They are added by creating overlapping 4,000 character chunks which are embedded with the text-embedding-ada-002 model [69] and inserted into a vector database [70].",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 6,
+      "section": "数据集/数据",
+      "text": "In this section we measure the performance of PaperQA on LitQA and other datasets, and compare to existing commercial products.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 3,
+      "section": "指标",
+      "text": "RAG performance can be further improved with a priori prompting, where an LLM is prompted to consider using latent information instead of searching, or a posteriori prompting, where an LLM is asked to consider the accuracy of a retrieved result and possibly provide an alternative answer [59].",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 1,
+      "section": "主要结论",
+      "text": "Viewing this agent as a question-answering model, we find it exceeds performance of existing LLMs and LLM agents on current science QA benchmarks.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "2004.04906",
+      "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "page": 7,
+      "section": "方法",
+      "text": "Term-matching methods like relevant passages in a large corpus due to its non- BM25 are sensitive to highly selective keywords decomposable nature, it has more capacity than the and phrases, while DPR captures lexical variations dual-encoder model sim(q, p) as in Eq. (1).",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "2004.04906",
+      "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "page": 5,
+      "section": "数据集/数据",
+      "text": "Our DPR trained using 1,000 examples already outperforms BM25. tiple datasets, TREC, the smallest dataset of the five, benefits greatly from more training examples.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "2004.04906",
+      "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "page": 7,
+      "section": "指标",
+      "text": "The best span from the passage with the highest passage selection Table 4 summarizes our final end-to-end QA re- sults, measured by exact match with the reference 10FAISS configuration: we used HNSW index type on CPU, answer after minor normalization as in (Chen et al., neighbors to store per node = 512, construction time search depth = 200, search depth = 128.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "2004.04906",
+      "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "page": 9,
+      "section": "主要结论",
+      "text": "As a result of improved retrieval performance, of the BERT encoders. we obtained new state-of-the-art results on multiple open-domain question answering benchmarks.",
+      "score": 0
+    }
+  ],
+  "citations": [
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 4,
+      "section": "方法",
+      "chunk_id": null,
+      "quote": "They are added by creating overlapping 4,000 character chunks which are embedded with the text-embedding-ada-002 model [69] and inserted into a vector database [70].",
+      "score": 0
+    },
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 6,
+      "section": "数据集/数据",
+      "chunk_id": null,
+      "quote": "In this section we measure the performance of PaperQA on LitQA and other datasets, and compare to existing commercial products.",
+      "score": 0
+    },
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 3,
+      "section": "指标",
+      "chunk_id": null,
+      "quote": "RAG performance can be further improved with a priori prompting, where an LLM is prompted to consider using latent information instead of searching, or a posteriori prompting, where an LLM is asked to consider the accuracy of a retrieved result and possibly provide an alternative answer [59].",
+      "score": 0
+    },
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 1,
+      "section": "主要结论",
+      "chunk_id": null,
+      "quote": "Viewing this agent as a question-answering model, we find it exceeds performance of existing LLMs and LLM agents on current science QA benchmarks.",
+      "score": 0
+    },
+    {
+      "paper_id": "2004.04906",
+      "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "page": 7,
+      "section": "方法",
+      "chunk_id": null,
+      "quote": "Term-matching methods like relevant passages in a large corpus due to its non- BM25 are sensitive to highly selective keywords decomposable nature, it has more capacity than the and phrases, while DPR captures lexical variations dual-encoder model sim(q, p) as in Eq. (1).",
+      "score": 0
+    },
+    {
+      "paper_id": "2004.04906",
+      "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "page": 5,
+      "section": "数据集/数据",
+      "chunk_id": null,
+      "quote": "Our DPR trained using 1,000 examples already outperforms BM25. tiple datasets, TREC, the smallest dataset of the five, benefits greatly from more training examples.",
+      "score": 0
+    },
+    {
+      "paper_id": "2004.04906",
+      "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "page": 7,
+      "section": "指标",
+      "chunk_id": null,
+      "quote": "The best span from the passage with the highest passage selection Table 4 summarizes our final end-to-end QA re- sults, measured by exact match with the reference 10FAISS configuration: we used HNSW index type on CPU, answer after minor normalization as in (Chen et al., neighbors to store per node = 512, construction time search depth = 200, search depth = 128.",
+      "score": 0
+    },
+    {
+      "paper_id": "2004.04906",
+      "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "page": 9,
+      "section": "主要结论",
+      "chunk_id": null,
+      "quote": "As a result of improved retrieval performance, of the BERT encoders. we obtained new state-of-the-art results on multiple open-domain question answering benchmarks.",
+      "score": 0
+    }
+  ],
+  "answer": "对比表（2 篇论文，原文摘录）\n\n■ PaperQA: Retrieval-Augmented Generative Agent for Scientific Research（2023）\n  - 方法：They are added by creating overlapping 4,000 character chunks which are embedded with the text-embedding-ada-002 model [69] and inserted into a vector database [70].（第 4 页）\n  - 数据集/数据：In this section we measure the performance of PaperQA on LitQA and other datasets, and compare to existing commercial products.（第 6 页）\n  - 指标：RAG performance can be further improved with a priori prompting, where an LLM is prompted to consider using latent information instead of searching, or a posteriori prompting, where an LLM is asked to consider the accuracy of a retrieved result and possibly provide an alternative answer [59].（第 3 页）\n  - 主要结论：Viewing this agent as a question-answering model, we find it exceeds performance of existing LLMs and LLM agents on current science QA benchmarks.（第 1 页）\n\n■ Dense Passage Retrieval for Open-Domain Question Answering（2020）\n  - 方法：Term-matching methods like relevant passages in a large corpus due to its non- BM25 are sensitive to highly selective keywords decomposable nature, it has more capacity than the and phrases, while DPR captures lexical variations dual-encoder model sim(q, p) as in Eq. (1).（第 7 页）\n  - 数据集/数据：Our DPR trained using 1,000 examples already outperforms BM25. tiple datasets, TREC, the smallest dataset of the five, benefits greatly from more training examples.（第 5 页）\n  - 指标：The best span from the passage with the highest passage selection Table 4 summarizes our final end-to-end QA re- sults, measured by exact match with the reference 10FAISS configuration: we used HNSW index type on CPU, answer after minor normalization as in (Chen et al., neighbors to store per node = 512, construction time search depth = 200, search depth = 128.（第 7 页）\n  - 主要结论：As a result of improved retrieval performance, of the BERT encoders. we obtained new state-of-the-art results on multiple open-domain question answering benchmarks.（第 9 页）",
+  "termination": "answer_found",
+  "duration_ms": 20,
+  "mode": "skill"
+}

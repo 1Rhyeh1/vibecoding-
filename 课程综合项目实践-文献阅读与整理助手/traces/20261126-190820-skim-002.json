@@ -1,0 +1,150 @@
+{
+  "trace_id": "20261126-190820-skim-002",
+  "created_at": "2026-11-26T19:08:20",
+  "question": "生成速读卡：PaperQA",
+  "intent": "skim",
+  "routing_reason": "出现速读卡类词汇",
+  "skill_triggered": "literature-skim",
+  "steps": [
+    {
+      "name": "classify_intent",
+      "status": "ok",
+      "detail": "skim：出现速读卡类词汇",
+      "duration_ms": null
+    },
+    {
+      "name": "select_capability",
+      "status": "ok",
+      "detail": "intent=skim",
+      "duration_ms": null
+    },
+    {
+      "name": "run_skill",
+      "status": "ok",
+      "detail": "literature-skim · 2312.07559",
+      "duration_ms": null
+    },
+    {
+      "name": "check_termination",
+      "status": "ok",
+      "detail": "answer_found",
+      "duration_ms": null
+    }
+  ],
+  "retrieved": [
+    {
+      "chunk_id": "2312.07559:p1:c1",
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 1,
+      "section": "Abstract",
+      "text": "We present PaperQA, a RAG agent for answering questions over the scientific literature.",
+      "score": 6.272
+    },
+    {
+      "chunk_id": "2312.07559:p4:c14",
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 4,
+      "section": "Method",
+      "text": "They are added by creating overlapping 4,000 character chunks which are embedded with the text-embedding-ada-002 model [69] and inserted into a vector database [70].",
+      "score": 5.516
+    },
+    {
+      "chunk_id": "2312.07559:p6:c23",
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 6,
+      "section": "Experiments",
+      "text": "In this section we measure the performance of PaperQA on LitQA and other datasets, and compare to existing commercial products.",
+      "score": 10.397
+    },
+    {
+      "chunk_id": "2312.07559:p3:c10",
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 3,
+      "section": "Front Matter",
+      "text": "RAG performance can be further improved with a priori prompting, where an LLM is prompted to consider using latent information instead of searching, or a posteriori prompting, where an LLM is asked to consider the accuracy of a retrieved result and possibly provide an alternative answer [59].",
+      "score": 2.916
+    },
+    {
+      "chunk_id": "2312.07559:p1:c1",
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 1,
+      "section": "Abstract",
+      "text": "Viewing this agent as a question-answering model, we find it exceeds performance of existing LLMs and LLM agents on current science QA benchmarks.",
+      "score": 6.456
+    },
+    {
+      "chunk_id": "2312.07559:p10:c41",
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 10,
+      "section": "Conclusion",
+      "text": "REPRODUCIBILITY STATEMENT Discussions on the inherent limitations and challenges faced, along with the mitigations applied to maintain the robustness and reliability of the models, are available in section 6.",
+      "score": 6.65
+    }
+  ],
+  "citations": [
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 1,
+      "section": "Abstract",
+      "chunk_id": "2312.07559:p1:c1",
+      "quote": "We present PaperQA, a RAG agent for answering questions over the scientific literature.",
+      "score": 6.272
+    },
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 4,
+      "section": "Method",
+      "chunk_id": "2312.07559:p4:c14",
+      "quote": "They are added by creating overlapping 4,000 character chunks which are embedded with the text-embedding-ada-002 model [69] and inserted into a vector database [70].",
+      "score": 5.516
+    },
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 6,
+      "section": "Experiments",
+      "chunk_id": "2312.07559:p6:c23",
+      "quote": "In this section we measure the performance of PaperQA on LitQA and other datasets, and compare to existing commercial products.",
+      "score": 10.397
+    },
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 3,
+      "section": "Front Matter",
+      "chunk_id": "2312.07559:p3:c10",
+      "quote": "RAG performance can be further improved with a priori prompting, where an LLM is prompted to consider using latent information instead of searching, or a posteriori prompting, where an LLM is asked to consider the accuracy of a retrieved result and possibly provide an alternative answer [59].",
+      "score": 2.916
+    },
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 1,
+      "section": "Abstract",
+      "chunk_id": "2312.07559:p1:c1",
+      "quote": "Viewing this agent as a question-answering model, we find it exceeds performance of existing LLMs and LLM agents on current science QA benchmarks.",
+      "score": 6.456
+    },
+    {
+      "paper_id": "2312.07559",
+      "paper_title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "page": 10,
+      "section": "Conclusion",
+      "chunk_id": "2312.07559:p10:c41",
+      "quote": "REPRODUCIBILITY STATEMENT Discussions on the inherent limitations and challenges faced, along with the mitigations applied to maintain the robustness and reliability of the models, are available in section 6.",
+      "score": 6.65
+    }
+  ],
+  "answer": "速读卡：PaperQA: Retrieval-Augmented Generative Agent for Scientific Research\n\n- 研究问题（第 1 页，Abstract）：\n  We present PaperQA, a RAG agent for answering questions over the scientific literature.\n- 方法（第 4 页，Method）：\n  They are added by creating overlapping 4,000 character chunks which are embedded with the text-embedding-ada-002 model [69] and inserted into a vector database [70].\n- 数据（第 6 页，Experiments）：\n  In this section we measure the performance of PaperQA on LitQA and other datasets, and compare to existing commercial products.\n- 指标（第 3 页，Front Matter）：\n  RAG performance can be further improved with a priori prompting, where an LLM is prompted to consider using latent information instead of searching, or a posteriori prompting, where an LLM is asked to consider the accuracy of a retrieved result and possibly provide an alternative answer [59].\n- 主要结论（第 1 页，Abstract）：\n  Viewing this agent as a question-answering model, we find it exceeds performance of existing LLMs and LLM agents on current science QA benchmarks.\n- 局限（第 10 页，Conclusion）：\n  REPRODUCIBILITY STATEMENT Discussions on the inherent limitations and challenges faced, along with the mitigations applied to maintain the robustness and reliability of the models, are available in section 6.",
+  "termination": "answer_found",
+  "duration_ms": 13,
+  "mode": "skill"
+}
