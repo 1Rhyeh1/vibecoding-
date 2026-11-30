@@ -78,24 +78,24 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `id` | string | arXiv ID，如 `2312.07559` |
+| `id` | string | 论文 ID，如 `layoutgpt` |
 | `file` | string | PDF 文件名 |
 | `title` | string | 标题 |
 | `authors` | string[] | 作者 |
 | `year` | string | 年份 |
 | `venue` | string | 发表信息 |
-| `category` | string | arXiv 分类 |
+| `category` | string | 领域分类（如 `cs.CV`） |
 | `abstract` | string | 摘要 |
-| `url` / `pdf_url` | string | arXiv 链接 |
+| `url` / `pdf_url` | string | 原文链接（素材未提供时为空的字符串） |
 | `pages` | number | 页数（解析后补充） |
 
 ### 3.2 Chunk
 
 ```json
 {
-  "chunk_id": "2312.07559:p4:c2",
-  "paper_id": "2312.07559",
-  "paper_title": "PaperQA: ...",
+  "chunk_id": "layoutgpt:p4:c2",
+  "paper_id": "layoutgpt",
+  "paper_title": "LayoutGPT: ...",
   "page": 4,
   "section": "Method",
   "text": "...",
@@ -108,11 +108,11 @@
 
 ```json
 {
-  "paper_id": "2312.07559",
-  "paper_title": "PaperQA: ...",
+  "paper_id": "layoutgpt",
+  "paper_title": "LayoutGPT: ...",
   "page": 4,
-  "chunk_id": "2312.07559:p4:c2",
-  "quote": "We present PaperQA, a RAG agent ...",
+  "chunk_id": "layoutgpt:p4:c2",
+  "quote": "We propose LayoutGPT, a program-guided method ...",
   "score": 14.82
 }
 ```
@@ -128,7 +128,7 @@
 ### 4.1 解析
 
 - `pdfplumber.open(path)` 逐页 `extract_text(x_tolerance=1.2, y_tolerance=3)`。
-- 清理页眉页脚：去掉纯页码行、arXiv 水印行、单行重复标题。
+- 清理页眉页脚：去掉纯页码行、水印/版权行、单行重复标题。
 - 保留页码 `page = index + 1`。
 
 ### 4.2 切分

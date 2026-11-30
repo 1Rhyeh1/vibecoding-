@@ -21,7 +21,7 @@ description: 文献比较技能，对 2-5 篇论文生成方法、数据集、�
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `paper_ids` | string[] | 是 | 2–5 个 arXiv ID，自动去重 |
+| `paper_ids` | string[] | 是 | 2–5 个论文 ID，自动去重 |
 
 ## 输出
 
@@ -75,7 +75,7 @@ description: 文献比较技能，对 2-5 篇论文生成方法、数据集、�
 ```bash
 curl -X POST http://127.0.0.1:8000/api/compare \
   -H "Content-Type: application/json" \
-  -d '{"paper_ids":["2312.07559","2004.04906"]}'
+  -d '{"paper_ids":["layoutgpt","layoutvlm"]}'
 ```
 
 ## 与速读技能的关系

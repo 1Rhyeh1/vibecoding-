@@ -9,6 +9,9 @@ __pycache__/
 *.docx
 *.doc
 
+# 课程提供的原始论文素材（已复制到 data/papers，避免重复提交）
+素材/
+
 # 系统与日志
 .DS_Store
 Thumbs.db

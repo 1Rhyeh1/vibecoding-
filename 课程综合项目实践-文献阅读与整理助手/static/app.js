@@ -120,7 +120,7 @@ const renderSelects = () => {
   ).join('');
   els.skimSelect.innerHTML = options;
   els.metaSelect.innerHTML = options;
-  const preferred = state.papers.find((paper) => paper.id === '2312.07559');
+  const preferred = state.papers.find((paper) => paper.id === 'layoutgpt');
   if (preferred) {
     els.skimSelect.value = preferred.id;
     els.metaSelect.value = preferred.id;
@@ -342,13 +342,13 @@ const loadMetadata = async () => {
         <div class="meta-grid">
           <div class="meta-item"><span>年份</span><b>${escapeHtml(paper.year || '—')}</b></div>
           <div class="meta-item"><span>发表</span><b>${escapeHtml(paper.venue || '—')}</b></div>
-          <div class="meta-item"><span>arXiv ID</span><b>${escapeHtml(paper.id)}</b></div>
+          <div class="meta-item"><span>论文 ID</span><b>${escapeHtml(paper.id)}</b></div>
           <div class="meta-item"><span>分类</span><b>${escapeHtml(paper.category || '—')}</b></div>
           <div class="meta-item"><span>页数</span><b>${paper.page_count || '—'}</b></div>
           <div class="meta-item"><span>片段数</span><b>${paper.chunk_count || '—'}</b></div>
         </div>
         <div class="meta-abstract">${escapeHtml(paper.abstract || '')}</div>
-        <a class="meta-link" href="${escapeHtml(paper.url || '#')}" target="_blank" rel="noopener">在 arXiv 查看 →</a>
+        ${paper.url ? `<a class="meta-link" href="${escapeHtml(paper.url)}" target="_blank" rel="noopener">查看原文 →</a>` : ''}
       </div>
     `;
   } catch (error) {
@@ -545,7 +545,7 @@ const init = async () => {
     const [papersData, health] = await Promise.all([api('/api/papers'), api('/api/health')]);
     state.papers = papersData.papers || [];
     state.selected = new Set(state.papers.map((paper) => paper.id));
-    const preferred = ['2312.07559', '2004.04906'].filter((id) => state.papers.some((paper) => paper.id === id));
+    const preferred = ['layoutgpt', 'layoutvlm'].filter((id) => state.papers.some((paper) => paper.id === id));
     state.compareSelected = new Set(preferred);
     renderPapers();
     renderSelects();

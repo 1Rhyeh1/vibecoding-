@@ -31,14 +31,14 @@ class RagTest(unittest.TestCase):
             self.assertTrue(chunk["text"].strip())
 
     def test_retrieval_returns_scored_chunks(self):
-        results = retriever.search(pipeline.get_index(), "retrieval augmented generation")
+        results = retriever.search(pipeline.get_index(), "3D indoor scene generation language layout")
         self.assertGreater(len(results), 0)
         scores = [item["score"] for item in results]
         self.assertEqual(scores, sorted(scores, reverse=True))
         self.assertTrue(all(not item["is_reference"] for item in results))
 
     def test_answer_has_traceable_citation(self):
-        result = answerer.answer("What is the main contribution of Self-RAG?", ["2310.11511"])
+        result = answerer.answer("What is the core method of LayoutGPT?", ["layoutgpt"])
         self.assertEqual(result["status"], "answered")
         self.assertGreaterEqual(len(result["citations"]), 1)
 
@@ -51,11 +51,11 @@ class RagTest(unittest.TestCase):
             self.assertIn(probe, chunk["text"])
 
     def test_unrelated_question_has_no_evidence(self):
-        result = answerer.answer("buddhist meditation ritual in ancient temples", ["2312.07559"])
+        result = answerer.answer("buddhist meditation ritual in ancient temples", ["layoutgpt"])
         self.assertEqual(result["status"], "no_evidence")
 
     def test_tables_are_downweighted_not_dominant(self):
-        results = retriever.search(pipeline.get_index(), "method accuracy table", top_k=6)
+        results = retriever.search(pipeline.get_index(), "scene layout metric table", top_k=6)
         self.assertTrue(results)
         self.assertTrue(any(not item["is_table"] for item in results))
 

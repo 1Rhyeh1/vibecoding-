@@ -9,11 +9,11 @@ from ..tools import metadata
 from . import guard, router, tracer
 
 PAPER_ALIASES = {
-    "2312.07559": ["paperqa"],
-    "2005.11401": ["rag", "retrieval-augmented generation"],
-    "2004.04906": ["dpr", "dense passage retrieval"],
-    "2310.11511": ["self-rag", "self rag"],
-    "2307.03172": ["lost in the middle"],
+    "global-local-tree-search": ["global-local tree search", "tree search", "global local"],
+    "layoutgpt": ["layoutgpt", "layout gpt"],
+    "sage": ["sage", "scalable agentic"],
+    "layoutvlm": ["layoutvlm", "layout vlm"],
+    "holodeck": ["holodeck"],
 }
 
 COMPARE_LABELS = {"method": "方法", "data": "数据集/数据", "metrics": "指标", "findings": "主要结论"}

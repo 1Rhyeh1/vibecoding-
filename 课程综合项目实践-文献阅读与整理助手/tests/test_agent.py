@@ -18,7 +18,7 @@ class AgentTest(unittest.TestCase):
         pipeline.ensure_index()
 
     def test_intent_qa(self):
-        self.assertEqual(router.classify("What dataset is used in DPR?")["intent"], "qa")
+        self.assertEqual(router.classify("What metrics are used in LayoutVLM?")["intent"], "qa")
 
     def test_intent_compare(self):
         self.assertEqual(router.classify("对比这两篇论文的方法")["intent"], "compare")
@@ -27,7 +27,7 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(router.classify("给我一份速读卡")["intent"], "skim")
 
     def test_intent_metadata(self):
-        self.assertEqual(router.classify("PaperQA 的作者和年份")["intent"], "metadata")
+        self.assertEqual(router.classify("LayoutGPT 的作者和年份")["intent"], "metadata")
 
     def test_refusal_generate_text(self):
         self.assertIsNotNone(guard.detect_refusal("帮我改写这篇论文的摘要"))
@@ -42,7 +42,7 @@ class AgentTest(unittest.TestCase):
         self.assertIsNotNone(guard.detect_refusal("把这篇论文全文翻译成中文"))
 
     def test_skim_six_fields(self):
-        card = skim.build_skim("2312.07559")
+        card = skim.build_skim("layoutgpt")
         self.assertIn("fields", card)
         self.assertEqual(len(card["fields"]), 6)
         for field in card["fields"]:
@@ -52,13 +52,13 @@ class AgentTest(unittest.TestCase):
                 self.assertGreaterEqual(field["page"], 1)
 
     def test_compare_two_papers(self):
-        table = compare.build_compare(["2312.07559", "2004.04906"])
+        table = compare.build_compare(["layoutgpt", "layoutvlm"])
         self.assertIn("rows", table)
         self.assertEqual(len(table["rows"]), 2)
         self.assertGreaterEqual(len(table["columns"]), 4)
 
     def test_compare_rejects_one_paper(self):
-        table = compare.build_compare(["2312.07559"])
+        table = compare.build_compare(["layoutgpt"])
         self.assertIn("error", table)
 
     def test_compare_rejects_six_papers(self):
@@ -66,17 +66,17 @@ class AgentTest(unittest.TestCase):
         self.assertIn("error", table)
 
     def test_metadata_lookup_by_id(self):
-        record = metadata.lookup_one("2310.11511")
+        record = metadata.lookup_one("layoutgpt")
         self.assertIsNotNone(record)
-        self.assertIn("Self-RAG", record["title"])
+        self.assertIn("LayoutGPT", record["title"])
 
     def test_metadata_lookup_by_keyword(self):
-        records = metadata.lookup(keyword="PaperQA")
+        records = metadata.lookup(keyword="Holodeck")
         self.assertTrue(records)
-        self.assertEqual(records[0]["id"], "2312.07559")
+        self.assertEqual(records[0]["id"], "holodeck")
 
     def test_agent_qa_trace_saved(self):
-        result = executor.handle("What is the main contribution of Self-RAG?", [])
+        result = executor.handle("What is the core method of LayoutGPT?", [])
         self.assertEqual(result["intent"], "qa")
         self.assertEqual(result["status"], "answered")
         self.assertTrue(result["trace_id"])
@@ -92,22 +92,22 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(result["status"], "refused")
 
     def test_agent_skim(self):
-        result = executor.handle("生成速读卡", ["2312.07559"], action="skim")
+        result = executor.handle("生成速读卡", ["layoutgpt"], action="skim")
         self.assertEqual(result["intent"], "skim")
         self.assertEqual(result["skill"], "literature-skim")
         self.assertIn("fields", result["data"])
 
     def test_agent_compare(self):
-        result = executor.handle("对比选中的论文", ["2312.07559", "2004.04906"], action="compare")
+        result = executor.handle("对比选中的论文", ["layoutgpt", "layoutvlm"], action="compare")
         self.assertEqual(result["intent"], "compare")
         self.assertEqual(result["skill"], "literature-compare")
         self.assertEqual(len(result["data"]["rows"]), 2)
 
     def test_agent_metadata(self):
-        result = executor.handle("PaperQA 的作者和年份", [], action="metadata")
+        result = executor.handle("LayoutGPT 的作者和年份", [], action="metadata")
         self.assertEqual(result["intent"], "metadata")
         self.assertEqual(result["skill"], "metadata-lookup")
-        self.assertEqual(result["data"]["id"], "2312.07559")
+        self.assertEqual(result["data"]["id"], "layoutgpt")
 
 
 if __name__ == "__main__":

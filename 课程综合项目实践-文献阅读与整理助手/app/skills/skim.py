@@ -58,6 +58,9 @@ def _is_noisy(sentence):
     numeric_ratio = sum(char.isdigit() for char in sentence) / max(1, len(sentence))
     if numeric_ratio > 0.22:
         return True
+    tokens = sentence.split()
+    if tokens and sum(1 for token in tokens if len(token.strip(".,;:()[]")) <= 1) / len(tokens) > 0.25:
+        return True
     if sentence.rstrip().endswith("?"):
         return True
     if sentence.count("%") >= 2 and "(" in sentence:

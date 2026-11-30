@@ -13,7 +13,7 @@
 | 概念问答 | 检索原文，回答只摘录原句，标注论文、页码、章节 | 问答页 / `POST /api/ask` |
 | 速读卡 | 研究问题 / 方法 / 数据 / 指标 / 主要结论 / 局限，每项带原文与页码 | 速读卡页 / `POST /api/skim` |
 | 对比表 | 2–5 篇论文的方法、数据、指标、结论横向对比 | 对比表页 / `POST /api/compare` |
-| 元数据 | 标题、作者、年份、发表信息、arXiv 链接 | 元数据页 / `GET /api/metadata` |
+| 元数据 | 标题、作者、年份、发表信息、摘要 | 元数据页 / `GET /api/metadata` |
 | Agent Trace | 意图、能力选择、检索命中、终止原因、完整调用链 | Trace 页 / `GET /api/trace` |
 | 边界拒答 | 改写正文、全文翻译、联网找论文、10 篇以上批量处理 | 自动识别 |
 
@@ -76,17 +76,17 @@ Key 只从环境变量读取，不写入代码或仓库。LLM 不可用时会自
 
 ## 三、语料
 
-`data/papers/` 下 5 篇 arXiv 公开论文，主题为检索增强生成与科学文献问答：
+`data/papers/` 下 5 篇课程素材论文，主题为 **3D 室内场景生成与语言引导布局**：
 
-| arXiv ID | 论文 |
-| --- | --- |
-| 2004.04906 | Dense Passage Retrieval for Open-Domain Question Answering |
-| 2005.11401 | Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks |
-| 2307.03172 | Lost in the Middle: How Language Models Use Long Contexts |
-| 2310.11511 | Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection |
-| 2312.07559 | PaperQA: Retrieval-Augmented Generative Agent for Scientific Research |
+| 论文 ID | 论文 | 年份 |
+| --- | --- | --- |
+| global-local-tree-search | Global-Local Tree Search in VLMs for 3D Indoor Scene Generation | 2025 |
+| layoutgpt | LayoutGPT: Compositional Visual Planning and Generation with Large Language Models | 2023 |
+| sage | SAGE: Scalable Agentic 3D Scene Generation for Embodied AI | 2026 |
+| layoutvlm | LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models | 2025 |
+| holodeck | Holodeck: Language Guided Generation of 3D Embodied AI Environments | 2024 |
 
-元数据来自 arXiv API，保存在 `data/metadata.json`。
+论文 PDF 由课程提供，元数据（标题、作者、年份、发表信息、摘要）整理在 `data/metadata.json`。
 
 ---
 
@@ -135,7 +135,7 @@ RAG 关键设计：
 ```bash
 curl -X POST http://127.0.0.1:8000/api/ask \
   -H "Content-Type: application/json" \
-  -d '{"question":"What is the main contribution of Self-RAG?","paper_ids":[]}'
+  -d '{"question":"What is the core method of LayoutGPT?","paper_ids":[]}'
 ```
 
 ---
@@ -197,4 +197,4 @@ python -m unittest discover -s tests -v
 
 ## 十一、说明
 
-论文 PDF 来自 arXiv，版权归原作者所有，仅用于课程学习与本地演示。演示视频由使用者按 `docs/演示脚本.md` 录制。
+论文 PDF 由课程提供，版权归原作者所有，仅用于课程学习与本地演示。演示视频由使用者按 `docs/演示脚本.md` 录制。

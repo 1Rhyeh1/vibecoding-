@@ -21,7 +21,7 @@ description: 文献速读技能，对单篇论文生成结构化速读卡（研�
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `paper_id` | string | 是 | arXiv ID，例如 `2312.07559` |
+| `paper_id` | string | 是 | 论文 ID，例如 `layoutgpt` |
 
 ## 输出
 
@@ -36,7 +36,7 @@ description: 文献速读技能，对单篇论文生成结构化速读卡（研�
       "quote": "原文句子",
       "page": 1,
       "section": "Abstract",
-      "chunk_id": "2312.07559:p1:c0",
+      "chunk_id": "layoutgpt:p1:c0",
       "score": 4.2
     }
   ]
@@ -96,5 +96,5 @@ description: 文献速读技能，对单篇论文生成结构化速读卡（研�
 ```bash
 curl -X POST http://127.0.0.1:8000/api/skim \
   -H "Content-Type: application/json" \
-  -d '{"paper_id":"2312.07559"}'
+  -d '{"paper_id":"layoutgpt"}'
 ```
