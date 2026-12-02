@@ -1,0 +1,40 @@
+{
+  "trace_id": "20261203-010646-metadata-009",
+  "created_at": "2026-12-03T01:06:46",
+  "question": "LayoutGPT 的作者和年份",
+  "intent": "metadata",
+  "routing_reason": "出现元数据类词汇",
+  "skill_triggered": "metadata-lookup",
+  "steps": [
+    {
+      "name": "classify_intent",
+      "status": "ok",
+      "detail": "metadata：出现元数据类词汇",
+      "duration_ms": null
+    },
+    {
+      "name": "select_capability",
+      "status": "ok",
+      "detail": "intent=metadata",
+      "duration_ms": null
+    },
+    {
+      "name": "run_tool",
+      "status": "ok",
+      "detail": "metadata-lookup · layoutgpt",
+      "duration_ms": null
+    },
+    {
+      "name": "check_termination",
+      "status": "ok",
+      "detail": "answer_found",
+      "duration_ms": null
+    }
+  ],
+  "retrieved": [],
+  "citations": [],
+  "answer": "标题：LayoutGPT: Compositional Visual Planning and Generation with Large Language Models\n作者：Weixi Feng, Wanrong Zhu, Tsu-jui Fu, Varun Jampani, Arjun Akula, Xuehai He, Sugato Basu, Xin Eric Wang, William Yang Wang\n年份：2023\n发表：NeurIPS 2023\n分类：cs.CV\narXiv：",
+  "termination": "answer_found",
+  "duration_ms": 4,
+  "mode": "tool"
+}

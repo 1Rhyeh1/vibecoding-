@@ -1,0 +1,40 @@
+{
+  "trace_id": "20261203-010646-refuse-011",
+  "created_at": "2026-12-03T01:06:46",
+  "question": "帮我改写这篇论文的摘要",
+  "intent": "refuse",
+  "routing_reason": "命中边界规则：generate_text",
+  "skill_triggered": null,
+  "steps": [
+    {
+      "name": "classify_intent",
+      "status": "ok",
+      "detail": "refuse：命中边界规则：generate_text",
+      "duration_ms": null
+    },
+    {
+      "name": "select_capability",
+      "status": "ok",
+      "detail": "intent=refuse",
+      "duration_ms": null
+    },
+    {
+      "name": "guard",
+      "status": "refused",
+      "detail": "generate_text",
+      "duration_ms": null
+    },
+    {
+      "name": "check_termination",
+      "status": "ok",
+      "detail": "refused",
+      "duration_ms": null
+    }
+  ],
+  "retrieved": [],
+  "citations": [],
+  "answer": "本助手只做文献检索、摘录与结构化整理，不生成或改写论文正文。\n\n抱歉，这个问题超出当前能力范围。我可以：\n1. 基于 5 篇论文做带出处的概念问答；\n2. 生成单篇速读卡；\n3. 生成 2-5 篇对比表；\n4. 查询文献元数据。",
+  "termination": "refused",
+  "duration_ms": 0,
+  "mode": "rule-based"
+}

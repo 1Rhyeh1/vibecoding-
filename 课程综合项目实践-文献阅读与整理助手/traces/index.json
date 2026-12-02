@@ -1,6 +1,51 @@
 {
   "traces": [
     {
+      "trace_id": "20261203-010646-skim-012",
+      "question": "生成速读卡",
+      "intent": "skim",
+      "skill_triggered": "literature-skim",
+      "termination": "answer_found",
+      "created_at": "2026-12-03T01:06:46",
+      "duration_ms": 7
+    },
+    {
+      "trace_id": "20261203-010646-refuse-011",
+      "question": "帮我改写这篇论文的摘要",
+      "intent": "refuse",
+      "skill_triggered": null,
+      "termination": "refused",
+      "created_at": "2026-12-03T01:06:46",
+      "duration_ms": 0
+    },
+    {
+      "trace_id": "20261203-010646-qa-010",
+      "question": "What is the core method of LayoutGPT?",
+      "intent": "qa",
+      "skill_triggered": "rag-qa",
+      "termination": "answer_found",
+      "created_at": "2026-12-03T01:06:46",
+      "duration_ms": 4
+    },
+    {
+      "trace_id": "20261203-010646-metadata-009",
+      "question": "LayoutGPT 的作者和年份",
+      "intent": "metadata",
+      "skill_triggered": "metadata-lookup",
+      "termination": "answer_found",
+      "created_at": "2026-12-03T01:06:46",
+      "duration_ms": 4
+    },
+    {
+      "trace_id": "20261203-010646-compare-008",
+      "question": "对比选中的论文",
+      "intent": "compare",
+      "skill_triggered": "literature-compare",
+      "termination": "answer_found",
+      "created_at": "2026-12-03T01:06:46",
+      "duration_ms": 23
+    },
+    {
       "trace_id": "20261130-114635-qa-007",
       "question": "帮我该写这篇论文的摘要",
       "intent": "qa",

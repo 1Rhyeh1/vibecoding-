@@ -54,23 +54,29 @@ python run.py --port 8080
 
 ### 3. 可选：启用 LLM 增强
 
-默认是**离线抽取式**回答，不依赖任何大模型。若要启用 OpenAI 兼容接口：
+默认是**离线抽取式**回答，不依赖任何大模型。若要启用 OpenAI 兼容接口（例如 DeepSeek）：
+
+**方式 A：双击 `run-llm.bat`（Windows 最简单）**
+
+运行后按提示粘贴 API Key 即可，Key 只存在当前进程，不写入文件。
+
+**方式 B：手动设置环境变量**
 
 ```bash
 # Windows PowerShell
-$env:LIT_LLM_BASE_URL="https://your-endpoint/v1"
-$env:LIT_LLM_API_KEY="sk-..."
-$env:LIT_LLM_MODEL="your-model"
+$env:LIT_LLM_BASE_URL="https://api.deepseek.com/v1"
+$env:LIT_LLM_API_KEY="你的 Key"
+$env:LIT_LLM_MODEL="deepseek-flash"
 
 # Git Bash / Linux
-export LIT_LLM_BASE_URL="https://your-endpoint/v1"
-export LIT_LLM_API_KEY="sk-..."
-export LIT_LLM_MODEL="your-model"
+export LIT_LLM_BASE_URL="https://api.deepseek.com/v1"
+export LIT_LLM_API_KEY="你的 Key"
+export LIT_LLM_MODEL="deepseek-flash"
 
 python run.py
 ```
 
-Key 只从环境变量读取，不写入代码或仓库。LLM 不可用时会自动回退到抽取式回答。
+启用后回答为生成式中文，但**只能依据检索到的原文片段作答**，下方仍保留逐条原文引用；LLM 不可用或超时会自动回退到抽取式回答。Key 只从环境变量读取，不写入代码或仓库。
 
 ---
 

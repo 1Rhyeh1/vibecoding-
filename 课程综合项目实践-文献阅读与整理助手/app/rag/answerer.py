@@ -137,9 +137,22 @@ def answer(question, paper_ids=None):
 
     mode = "extractive"
     if llm.is_enabled():
-        generated = llm.generate(question, results)
+        context_items = results[:6]
+        generated = llm.generate(question, context_items)
         if generated:
             answer_text = f"{generated}\n\n引用来源见下方原文片段。"
+            citations = [
+                {
+                    "paper_id": item["paper_id"],
+                    "paper_title": item["paper_title"],
+                    "page": item["page"],
+                    "section": item["section"],
+                    "chunk_id": item["chunk_id"],
+                    "quote": item["text"][:MAX_QUOTE_CHARS],
+                    "score": item["score"],
+                }
+                for item in context_items
+            ]
             mode = "llm"
 
     return {
