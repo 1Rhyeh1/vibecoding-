@@ -1,0 +1,186 @@
+{
+  "trace_id": "20261130-114554-compare-006",
+  "created_at": "2026-11-30T11:45:54",
+  "question": "对比选中的论文",
+  "intent": "compare",
+  "routing_reason": "出现对比类词汇",
+  "skill_triggered": "literature-compare",
+  "steps": [
+    {
+      "name": "classify_intent",
+      "status": "ok",
+      "detail": "compare：出现对比类词汇",
+      "duration_ms": null
+    },
+    {
+      "name": "select_capability",
+      "status": "ok",
+      "detail": "intent=compare",
+      "duration_ms": null
+    },
+    {
+      "name": "run_skill",
+      "status": "ok",
+      "detail": "literature-compare · 2 篇",
+      "duration_ms": null
+    },
+    {
+      "name": "check_termination",
+      "status": "ok",
+      "detail": "answer_found",
+      "duration_ms": null
+    }
+  ],
+  "retrieved": [
+    {
+      "chunk_id": null,
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 2,
+      "section": "方法",
+      "text": "When combined with a region-controlled image generation model [27], LayoutGPT outperforms existing methods by 20-40% and achieves comparable performance as human users in generating plausible image layouts and obtaining images with the correct object counts or spatial relations.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 2,
+      "section": "数据集/数据",
+      "text": "LayoutGPT addresses the inherent multimodal reasoning skills of LLMs and can improve end-user efficiency. • We propose Numerical and Spatial Reasoning (NSR-1K) benchmark that includes prompts characterizing counting and positional relations for text-to-image generation. • Experimental results show that LayoutGPT effectively improves counting and spatial rela- tions faithfulness in 2D image generation and achieves strong performance in 3D indoor scene synthesis.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 7,
+      "section": "指标",
+      "text": "Comparisons between line 1-3 entails that the task instructions (#2) and CSS format (#3) effectively improve layout accuracy.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 10,
+      "section": "主要结论",
+      "text": "LayoutGPT can effectively improve image compositions by generating accurate layouts and achieves comparable performance in indoor scene synthesis compared to supervised methods.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 2,
+      "section": "方法",
+      "text": "Other methods, such as Holodeck [5], attempt source models on our scene representation with synthetic to improve physical plausibility by predicting spatial rela- data yields substantial performance improvements, even for tions between assets and solving a constraint optimization models that struggle with 3D layout generation. problem.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 1,
+      "section": "数据集/数据",
+      "text": "We also demonstrate that fine-tuning VLMs with the demonstrate remarkable performance on some benchmarks, proposed scene layout representation extracted from existing they still struggle with 3D reasoning tasks like arranging scene datasets can improve their reasoning performance. objects in space according to open-ended language in- structions, particularly in dense and physically constrained environments.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 5,
+      "section": "指标",
+      "text": "To improve the differentiable constraints, we jointly optimize all objects accuracy of the generated scene representation, we employ according to the specified constraints over a set number two techniques: visual prompting with coordinates and self- of iterations.",
+      "score": 0
+    },
+    {
+      "chunk_id": null,
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 4,
+      "section": "主要结论",
+      "text": "Our differentiable differentiable optimization process, and discuss finetuning spatial relations are designed to adjust these poses during VLMs to improve their understanding of our representation optimization—preventing overlaps—while maintaining the for improved performance. essential semantics, such as “chairs should be positioned near the dining table in a dining setup.\" To design a set of 4.1.",
+      "score": 0
+    }
+  ],
+  "citations": [
+    {
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 2,
+      "section": "方法",
+      "chunk_id": null,
+      "quote": "When combined with a region-controlled image generation model [27], LayoutGPT outperforms existing methods by 20-40% and achieves comparable performance as human users in generating plausible image layouts and obtaining images with the correct object counts or spatial relations.",
+      "score": 0
+    },
+    {
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 2,
+      "section": "数据集/数据",
+      "chunk_id": null,
+      "quote": "LayoutGPT addresses the inherent multimodal reasoning skills of LLMs and can improve end-user efficiency. • We propose Numerical and Spatial Reasoning (NSR-1K) benchmark that includes prompts characterizing counting and positional relations for text-to-image generation. • Experimental results show that LayoutGPT effectively improves counting and spatial rela- tions faithfulness in 2D image generation and achieves strong performance in 3D indoor scene synthesis.",
+      "score": 0
+    },
+    {
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 7,
+      "section": "指标",
+      "chunk_id": null,
+      "quote": "Comparisons between line 1-3 entails that the task instructions (#2) and CSS format (#3) effectively improve layout accuracy.",
+      "score": 0
+    },
+    {
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 10,
+      "section": "主要结论",
+      "chunk_id": null,
+      "quote": "LayoutGPT can effectively improve image compositions by generating accurate layouts and achieves comparable performance in indoor scene synthesis compared to supervised methods.",
+      "score": 0
+    },
+    {
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 2,
+      "section": "方法",
+      "chunk_id": null,
+      "quote": "Other methods, such as Holodeck [5], attempt source models on our scene representation with synthetic to improve physical plausibility by predicting spatial rela- data yields substantial performance improvements, even for tions between assets and solving a constraint optimization models that struggle with 3D layout generation. problem.",
+      "score": 0
+    },
+    {
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 1,
+      "section": "数据集/数据",
+      "chunk_id": null,
+      "quote": "We also demonstrate that fine-tuning VLMs with the demonstrate remarkable performance on some benchmarks, proposed scene layout representation extracted from existing they still struggle with 3D reasoning tasks like arranging scene datasets can improve their reasoning performance. objects in space according to open-ended language in- structions, particularly in dense and physically constrained environments.",
+      "score": 0
+    },
+    {
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 5,
+      "section": "指标",
+      "chunk_id": null,
+      "quote": "To improve the differentiable constraints, we jointly optimize all objects accuracy of the generated scene representation, we employ according to the specified constraints over a set number two techniques: visual prompting with coordinates and self- of iterations.",
+      "score": 0
+    },
+    {
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 4,
+      "section": "主要结论",
+      "chunk_id": null,
+      "quote": "Our differentiable differentiable optimization process, and discuss finetuning spatial relations are designed to adjust these poses during VLMs to improve their understanding of our representation optimization—preventing overlaps—while maintaining the for improved performance. essential semantics, such as “chairs should be positioned near the dining table in a dining setup.\" To design a set of 4.1.",
+      "score": 0
+    }
+  ],
+  "answer": "对比表（2 篇论文，原文摘录）\n\n■ LayoutGPT: Compositional Visual Planning and Generation with Large Language Models（2023）\n  - 方法：When combined with a region-controlled image generation model [27], LayoutGPT outperforms existing methods by 20-40% and achieves comparable performance as human users in generating plausible image layouts and obtaining images with the correct object counts or spatial relations.（第 2 页）\n  - 数据集/数据：LayoutGPT addresses the inherent multimodal reasoning skills of LLMs and can improve end-user efficiency. • We propose Numerical and Spatial Reasoning (NSR-1K) benchmark that includes prompts characterizing counting and positional relations for text-to-image generation. • Experimental results show that LayoutGPT effectively improves counting and spatial rela- tions faithfulness in 2D image generation and achieves strong performance in 3D indoor scene synthesis.（第 2 页）\n  - 指标：Comparisons between line 1-3 entails that the task instructions (#2) and CSS format (#3) effectively improve layout accuracy.（第 7 页）\n  - 主要结论：LayoutGPT can effectively improve image compositions by generating accurate layouts and achieves comparable performance in indoor scene synthesis compared to supervised methods.（第 10 页）\n\n■ LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models（2025）\n  - 方法：Other methods, such as Holodeck [5], attempt source models on our scene representation with synthetic to improve physical plausibility by predicting spatial rela- data yields substantial performance improvements, even for tions between assets and solving a constraint optimization models that struggle with 3D layout generation. problem.（第 2 页）\n  - 数据集/数据：We also demonstrate that fine-tuning VLMs with the demonstrate remarkable performance on some benchmarks, proposed scene layout representation extracted from existing they still struggle with 3D reasoning tasks like arranging scene datasets can improve their reasoning performance. objects in space according to open-ended language in- structions, particularly in dense and physically constrained environments.（第 1 页）\n  - 指标：To improve the differentiable constraints, we jointly optimize all objects accuracy of the generated scene representation, we employ according to the specified constraints over a set number two techniques: visual prompting with coordinates and self- of iterations.（第 5 页）\n  - 主要结论：Our differentiable differentiable optimization process, and discuss finetuning spatial relations are designed to adjust these poses during VLMs to improve their understanding of our representation optimization—preventing overlaps—while maintaining the for improved performance. essential semantics, such as “chairs should be positioned near the dining table in a dining setup.\" To design a set of 4.1.（第 4 页）",
+  "termination": "answer_found",
+  "duration_ms": 28,
+  "mode": "skill"
+}

@@ -1,0 +1,126 @@
+{
+  "trace_id": "20261130-114448-qa-004",
+  "created_at": "2026-11-30T11:44:48",
+  "question": "What is the core method of LayoutGPT?",
+  "intent": "qa",
+  "routing_reason": "默认走检索问答",
+  "skill_triggered": "rag-qa",
+  "steps": [
+    {
+      "name": "classify_intent",
+      "status": "ok",
+      "detail": "qa：默认走检索问答",
+      "duration_ms": null
+    },
+    {
+      "name": "select_capability",
+      "status": "ok",
+      "detail": "intent=qa",
+      "duration_ms": null
+    },
+    {
+      "name": "retrieve_and_answer",
+      "status": "ok",
+      "detail": "命中 6 个片段",
+      "duration_ms": null
+    },
+    {
+      "name": "check_termination",
+      "status": "ok",
+      "detail": "answer_found",
+      "duration_ms": null
+    }
+  ],
+  "retrieved": [
+    {
+      "chunk_id": "layoutgpt:p2:c6",
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 2,
+      "section": "Introduction",
+      "text": "In addition, we extend LayoutGPT from 2D layout planning to 3D indoor scene synthesis. With a slight expansion of the style attributes, LayoutGPT can understand challenging 3D concepts such as depth, furniture sizes, and practical and coherent furniture arrangements for different types of rooms. We show that LayoutGPT performs comparably to a state-of-the-art (SOTA) supervised method. Our experimental results suggest that LLMs have the potential to handle more complicated visual inputs. Our contribution can be summarized as the following points: • We propose LayoutGPT, a program-guided method to adopt LLMs for layout-based visual planning in multiple domains. LayoutGPT addresses the inherent multimodal reasoning skills of LLMs and can improve end-user efficiency. • We propose Numerical and Spatial Reasoning (NSR-1K) benchmark that includes prompts characterizing counting and positional relations for text-to-image generation. • Experimental results show that LayoutGPT effectively improves counting and spatial rela- tions faithfulness in 2D image generation and achieves strong performance in 3D indoor scene synthesis. Our experiments suggest that the reasoning power of LLMs can be leveraged for visual generation and handling more complicated visual representations.",
+      "score": 5.0091,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "layoutgpt:p1:c1",
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 1,
+      "section": "Abstract",
+      "text": "Attaining a high degree of user controllability in visual generation often requires intricate, fine-grained inputs like layouts. However, such inputs impose a substan- tial burden on users when compared to simple text inputs. To address the issue, we study how Large Language Models (LLMs) can serve as visual planners by generating layouts from text conditions, and thus collaborate with visual gener- ative models. We propose LayoutGPT, a method to compose in-context visual demonstrations in style sheet language to enhance the visual planning skills of LLMs. LayoutGPT can generate plausible layouts in multiple domains, ranging from 2D images to 3D indoor scenes. LayoutGPT also shows superior performance in converting challenging language concepts like numerical and spatial relations to layout arrangements for faithful text-to-image generation. When combined with a downstream image generation model, LayoutGPT outperforms text-to-image models/systems by 20-40% and achieves comparable performance as human users in designing visual layouts for numerical and spatial correctness.",
+      "score": 4.5782,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "layoutgpt:p7:c29",
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 7,
+      "section": "Front Matter",
+      "text": "4.3 Application Scenarios By utilizing LLMs as layout generators, LayoutGPT can be applied to a diverse set of scenarios for accurate and creative image generation. Dense Layout Planning: In Fig. 4 (top), we apply random in-context examples from COCO17 panoptic annotations with 6„15 bounding boxes per image. LayoutGPT can be applied to scenarios that imply numerous objects (e.g. different kinds of donuts) or various categories (e.g. bathroom or street view). Though only a few objects are mentioned in the prompts, LayoutGPT predicts layouts for the whole scene and imagines common objects that are usually visible in each scene. Text-based Inpainting: In addition, the inherent language generation ability of LLMs enables our method to generate fine-grained regional descriptions from coarse global prompts (Fig. 4 bottom). LayoutGPT can enrich the description of each object with details that are not mentioned in the prompt, producing suitable outputs for models like ReCo [56]. Counterfactual Scenarios: We test LayoutGPT on counterfactual prompts provided by GPT-4 [35]. The in-context examples are randomly drawn from MSCOCO 2017[29], which greatly differs from the counterfactual prompts.",
+      "score": 3.6498,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "layoutgpt:p8:c34",
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 8,
+      "section": "Front Matter",
+      "text": "Pairwise comparisons of line 5-7 support the argument that the CSS style is the most essential component. While solely applying normalization degrades accuracy in line 4, line 5&8 shows that it slightly improves the performance when combined with other components. Model-Agnostic Property We show that LayoutGPT is agnostic to layout-guided image generation models in line 9-10 in Table 4. We feed the same generated layouts from LayoutGPT to Layout- Guidance [6] and compute image-level metrics. Compared to using ground truth layouts (#10), LayoutGPT (#9) shows a minor gap in GLIP-based accuracy and a comparable CLIP similarity score. The discrepancy in GLIP-based accuracy is similar to that in Table 2, implying that the layouts generated by our method are agnostic to the downstream model. 5 LayoutGPT for Indoor Scene Synthesis 5.1 Task Setup Datasets & Benchmarks For indoor scene synthesis, we use an updated version of the 3D-FRONT dataset [12, 13] following ATISS [38]. After applying the same pre-processing operations, we end up with 4273 bedroom scenes and 841 scenes for the living room.",
+      "score": 3.6081,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "layoutgpt:p5:c19",
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 5,
+      "section": "Front Matter",
+      "text": "As for each object layout in 3D scene synthesis, we retrieve a 3D object based on the predicted category, location, orientation, and size following [38]. We directly render the scene with the retrieved 3D objects. See Sec. 4 & Sec. 5 for more details. 4 LayoutGPT for Text-Conditioned Image Synthesis In this section, we provide an extensive evaluation of LayoutGPT for 2D text-to-image (T2I) synthesis and compare it with SOTA T2I models/systems. An ablation study is conducted to demonstrate the effect of individual components from LayoutGPT. We also showcase qualitative results and application scenarios of our method. 4.1 Experiment Setup Datasets & Benchmarks To evaluate the generations in terms of specified counts and spatial locations, we propose NSR-1K, a benchmark that includes template-based and human-written (natural) prompts from MSCOCO [29]. Table 1 summarizes our dataset statistics with examples. For template-based prompts, we apply a set of filters to obtain images with only 1-2 types of object and then create prompts based on object categories and bounding box information.",
+      "score": 3.444,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "layoutgpt:p10:c46",
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 10,
+      "section": "Conclusion",
+      "text": "In this work, we address a new direction of generative model collaborations. Specifically, we are interested in how Large Language Models (LLMs) can collaborate with visual generative models. To this end, we propose LayoutGPT, an approach that turns an LLM into a visual planner through in-context learning and CSS style prompts. LayoutGPT can generate plausible visual arrangements in both image space and 3D indoor scenes. LayoutGPT can effectively improve image compositions by generating accurate layouts and achieves comparable performance in indoor scene synthesis compared to supervised methods. Besides, LayoutGPT can improve user efficiency in image generation and serve as an essential part of a unified system for all types of multimodal tasks.",
+      "score": 3.2112,
+      "is_table": false,
+      "is_reference": false
+    }
+  ],
+  "citations": [
+    {
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 2,
+      "section": "Introduction",
+      "chunk_id": "layoutgpt:p2:c6",
+      "quote": "Our contribution can be summarized as the following points: • We propose LayoutGPT, a program-guided method to adopt LLMs for layout-based visual planning in multiple domains.",
+      "score": 5.0091
+    },
+    {
+      "paper_id": "layoutgpt",
+      "paper_title": "LayoutGPT: Compositional Visual Planning and Generation with Large Language Models",
+      "page": 1,
+      "section": "Abstract",
+      "chunk_id": "layoutgpt:p1:c1",
+      "quote": "We propose LayoutGPT, a method to compose in-context visual demonstrations in style sheet language to enhance the visual planning skills of LLMs.",
+      "score": 4.5782
+    }
+  ],
+  "answer": "以下为论文原文摘录（未改写）：\n\n根据《LayoutGPT: Compositional Visual Planning and Generation with Large Language Models》第 2 页（Introduction）：\n“Our contribution can be summarized as the following points: • We propose LayoutGPT, a program-guided method to adopt LLMs for layout-based visual planning in multiple domains.”\n\n根据《LayoutGPT: Compositional Visual Planning and Generation with Large Language Models》第 1 页（Abstract）：\n“We propose LayoutGPT, a method to compose in-context visual demonstrations in style sheet language to enhance the visual planning skills of LLMs.”",
+  "termination": "answer_found",
+  "duration_ms": 5,
+  "mode": "extractive"
+}

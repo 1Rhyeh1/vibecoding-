@@ -189,6 +189,7 @@ python -m unittest discover -s tests -v
 ## 十、验收与演示
 
 - 验收证据：`docs/验收证据.md`
+- 3 分钟演示视频：[`docs/演示视频-3分钟.mp4`](docs/演示视频-3分钟.mp4)
 - 3 分钟演示脚本：`docs/演示脚本.md`
 - AI 使用日志：`docs/AI使用日志.md`
 - SDD 规格：`specs/literature-assistant/spec.md`、`design.md`、`tasks.md`

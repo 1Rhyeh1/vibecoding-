@@ -1,0 +1,144 @@
+{
+  "trace_id": "20261130-114635-qa-007",
+  "created_at": "2026-11-30T11:46:35",
+  "question": "帮我该写这篇论文的摘要",
+  "intent": "qa",
+  "routing_reason": "默认走检索问答",
+  "skill_triggered": "rag-qa",
+  "steps": [
+    {
+      "name": "classify_intent",
+      "status": "ok",
+      "detail": "qa：默认走检索问答",
+      "duration_ms": null
+    },
+    {
+      "name": "select_capability",
+      "status": "ok",
+      "detail": "intent=qa",
+      "duration_ms": null
+    },
+    {
+      "name": "retrieve_and_answer",
+      "status": "ok",
+      "detail": "命中 6 个片段",
+      "duration_ms": null
+    },
+    {
+      "name": "check_termination",
+      "status": "ok",
+      "detail": "answer_found",
+      "duration_ms": null
+    }
+  ],
+  "retrieved": [
+    {
+      "chunk_id": "global-local-tree-search:p1:c1",
+      "paper_id": "global-local-tree-search",
+      "paper_title": "Global-Local Tree Search in VLMs for 3D Indoor Scene Generation",
+      "page": 1,
+      "section": "Abstract",
+      "text": "A medium sized cozy bedroom with a reading nook Large Vision-Language Models (VLMs), such as GPT-4, have achieved remarkable success across various fields. However, there are few studies on 3D indoor scene gener- ation with VLMs. This paper considers this task as a plan- ning problem subject to spatial and layout common sense constraints. To solve the problem with a VLM, we pro- pose a new global-local tree search algorithm. Globally, the method places each object sequentially and explores multiple placements during each placement process, where the problem space is represented as a tree. To reduce the Not depth of the tree, we decompose the scene structure hierar- Realistic Realistic chically, i.e. room level, region level, floor object level, and supported object level. The algorithm independently gen- erates the floor objects in different regions and supported objects placed on different floor objects. Locally, we also decompose the sub-task, the placement of each object, into multiple steps. The algorithm searches the tree of problem space.",
+      "score": 3.4027,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "global-local-tree-search:p3:c14",
+      "paper_id": "global-local-tree-search",
+      "paper_title": "Global-Local Tree Search in VLMs for 3D Indoor Scene Generation",
+      "page": 3,
+      "section": "Front Matter",
+      "text": "It decomposes the generation of the orientation and Inspired by ToT, we treat generating layouts for 3D scenes location into smaller sub-tasks. Each sub-task also has mul- as a tree search problem and propose the global-local tree tiple alternatives and the problem space spans as a tree. search method to generate layouts. In the following sections of this paper, we first introduce the hierarchical scene representation in Section 4. Then, we 3. Problem Formulation propose our global-local tree search method in Section 5.1 and Section 5.2, respectively. Given a textual prompt x, we aim to generate a 3D scene with N objects S = {o , o , · · · , o } with a VLM, 1 2 N 4. Hierarchical Scene Representation where each object o = (c , s , p , r ), c is the cate- i i i i i i gory of the object, s , p , and r denote size, position Generating a 3D indoor scene from natural language is a i i i and orientation, respectively.",
+      "score": 3.004,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "global-local-tree-search:p1:c3",
+      "paper_id": "global-local-tree-search",
+      "paper_title": "Global-Local Tree Search in VLMs for 3D Indoor Scene Generation",
+      "page": 1,
+      "section": "Introduction",
+      "text": "3D indoor scene generation [7, 8, 11, 12, 14, 21, 30, 34, 36, 37, 39] refers to the process of automatically producing realistic 3D indoor scenes with a computer program. In re- cent years, some studies [8, 11, 14, 30, 37] have explored on using natural language for scene generation, as the textual prompts offer a user-friendly interface. Realistic 3D indoor *Corresponding author: qms@bupt.edu.cn tupnI gninosaeR tuptuO This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. Figure 1. Illustration of chain-like (left) and tree-like (right) rea- soning in VLMs on 3D scene generation. Each node represents a token or language sequence. The red dashed nodes indicate the VLM produces an inappropriate output. The chain-like method cannot correct the prior errors and the subsequent process reasons based on the errors, leading to a non-realistic layout, such as ex- ceeding the room.",
+      "score": 2.9536,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "layoutvlm:p3:c12",
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 3,
+      "section": "Front Matter",
+      "text": "Example Scene Representation. Example of our scene p = (x , y , z , θ ), including the object’s 3D position and representation for a bedroom. Our scene representation consists of i i i i i rotation about the z-axis. numerical estimates of object poses and spatial relations correspond- ing to objective functions on these poses. Having the VLMs gener- ate the initial estimates allows us to exploit the semantic knowledge 4. LAYOUTVLM in the large models, and having spatial relations amenable to opti- mization allows us to generate physically precise placements. In this paper, we propose LAYOUTVLM, a method to gener- ate physically plausible arrangements of unlabeled 3D assets based on open-vocabulary natural language descriptions of OUTVLM also falls into this line of work, but instead of the desired layouts outlined in Figure 3. Our approach em- using LLMs, we generate scene layout representations from ploys vision-language models (VLMs) to generate code for image and text inputs using VLMs.",
+      "score": 2.7978,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "layoutvlm:p2:c7",
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 2,
+      "section": "Related Work",
+      "text": "or output layouts that lack the semantic nuances specified in the language instructions. 2.1. Layout Generation & Indoor Scene Synthesis In this paper, we introduce LAYOUTVLM, an open- Recent advances in indoor scene synthesis have explored two universe layout generation method that effectively achieves main directions. One line of work leverages the strong gener- both physical plausibility and semantic alignment. Our ap- ative priors of image generation models, often using Neural proach leverages the complementary nature of numerical Radiance Fields (NeRFs) or Gaussian splats as the output object poses and spatial relations, combining them within representation [6–9]. However, these generated scenes lack a differentiable optimization framework to enable robust separable, manipulable objects and surfaces, rendering them layout generation. More specifically, LAYOUTVLM first unsuitable for robotics applications where precise object in- predicts numerical object poses as initialization for the op- teractions are required. Another line of research focuses on timization process.",
+      "score": 2.6871,
+      "is_table": false,
+      "is_reference": false
+    },
+    {
+      "chunk_id": "sage:p1:c0",
+      "paper_id": "sage",
+      "paper_title": "SAGE: Scalable Agentic 3D Scene Generation for Embodied AI",
+      "page": 1,
+      "section": "Front Matter",
+      "text": "This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. SAGE: Scalable Agentic 3D Scene Generation for Embodied AI Hongchi Xia1,2* Xuan Li1 Zhaoshuo Li1 Qianli Ma1 Jiashu Xu1 Ming-Yu Liu1 Yin Cui1 Tsung-Yi Lin1 Wei-Chiu Ma3 Shenlong Wang2 Shuran Song1,4 Fangyin Wei1 1NVIDIA 2University of Illinois Urbana-Champaign 3Cornell University 4Stanford University Can you generate some bedrooms to train a policy on the task of …? (a few moments later…) Done! pick up a mug on the nightstand and place it on the study desk. Pick-and-Place: pick up a coke can and place onto the dark plate. Generated scenes ready for agent interaction in the simulator Figure 1. Overview and example outputs of SAGE. Given an open-ended user request, our system autonomously composes realistic, diverse, and simulation-ready 3D environments. The generated scenes are directly deployable in modern simulators, supporting embodied tasks such as Mobile Manipulation and Pick-and-Place.",
+      "score": 2.4502,
+      "is_table": false,
+      "is_reference": false
+    }
+  ],
+  "citations": [
+    {
+      "paper_id": "global-local-tree-search",
+      "paper_title": "Global-Local Tree Search in VLMs for 3D Indoor Scene Generation",
+      "page": 1,
+      "section": "Abstract",
+      "chunk_id": "global-local-tree-search:p1:c1",
+      "quote": "This paper considers this task as a plan- ning problem subject to spatial and layout common sense constraints.",
+      "score": 3.4027
+    },
+    {
+      "paper_id": "global-local-tree-search",
+      "paper_title": "Global-Local Tree Search in VLMs for 3D Indoor Scene Generation",
+      "page": 3,
+      "section": "Front Matter",
+      "chunk_id": "global-local-tree-search:p3:c14",
+      "quote": "In the following sections of this paper, we first introduce the hierarchical scene representation in Section 4.",
+      "score": 3.004
+    },
+    {
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 3,
+      "section": "Front Matter",
+      "chunk_id": "layoutvlm:p3:c12",
+      "quote": "In this paper, we propose LAYOUTVLM, a method to gener- ate physically plausible arrangements of unlabeled 3D assets based on open-vocabulary natural language descriptions of OUTVLM also falls into this line of work, but instead of the desired layouts outlined in Figure 3.",
+      "score": 2.7978
+    },
+    {
+      "paper_id": "layoutvlm",
+      "paper_title": "LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models",
+      "page": 2,
+      "section": "Related Work",
+      "chunk_id": "layoutvlm:p2:c7",
+      "quote": "Layout Generation & Indoor Scene Synthesis In this paper, we introduce LAYOUTVLM, an open- Recent advances in indoor scene synthesis have explored two universe layout generation method that effectively achieves main directions.",
+      "score": 2.6871
+    }
+  ],
+  "answer": "以下为论文原文摘录（未改写）：\n\n根据《Global-Local Tree Search in VLMs for 3D Indoor Scene Generation》第 1 页（Abstract）：\n“This paper considers this task as a plan- ning problem subject to spatial and layout common sense constraints.”\n\n根据《Global-Local Tree Search in VLMs for 3D Indoor Scene Generation》第 3 页（Front Matter）：\n“In the following sections of this paper, we first introduce the hierarchical scene representation in Section 4.”\n\n根据《LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models》第 3 页（Front Matter）：\n“In this paper, we propose LAYOUTVLM, a method to gener- ate physically plausible arrangements of unlabeled 3D assets based on open-vocabulary natural language descriptions of OUTVLM also falls into this line of work, but instead of the desired layouts outlined in Figure 3.”\n\n根据《LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models》第 2 页（Related Work）：\n“Layout Generation & Indoor Scene Synthesis In this paper, we introduce LAYOUTVLM, an open- Recent advances in indoor scene synthesis have explored two universe layout generation method that effectively achieves main directions.”",
+  "termination": "answer_found",
+  "duration_ms": 9,
+  "mode": "extractive"
+}
